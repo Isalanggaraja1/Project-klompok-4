@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Trapesium</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    margin: 0;
+}
+
+/* Header */
+.header {
+    background: grey;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Container */
+.container {
+    width: 90%;
+    max-width: 400px;
+    margin: 20px auto;
+    background: white;
+    border: 2px solid #grey;
+    margin-bottom: 50px;
+}
+
+/* Section Title */
+.section-title {
+    background: grey;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 22px;
+}
+
+/* Content */
+.content {
+    padding: 15px;
+    text-align: center;
+}
+
+.content img {
+    width: 100%;
+    max-width: 250px;
+}
+
+/* Form */
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+/* Buttons */
+.btn-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn-hitung {
+    background: black;
+    color: white;
+}
+
+.btn-reset {
+    background: red;
+    color: white;
+    margin-left: 10px;
+}
+
+/* Result */
+.hasil {
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">Kalkulator Trapesium</div>
+<p align="center">dijamin 100% akurat.</p>
+
+<div class="container">
+
+    <div class="section-title">Luas Trapesium</div>
+    <div class="content">
+
+        <p>Rumus Luas Trapesium yaitu:</p>
+        <b>L = 1/2 x (S1 + S2) x t</b>
+
+        <p style="text-align:left">
+        L = Luas<br>
+        S1 = Sisi A<br>
+        S2 = Sisi B<br>
+        t = Tinggi
+        </p>
+    </div>
+
+    <div class="section-title">Hitung Luas Trapesium</div>
+    <div class="content">
+        <input type="number" id="s1" placeholder="Nilai Sisi A Trapesium">
+        <input type="number" id="s2" placeholder="Nilai Sisi B Trapesium">
+        <input type="number" id="t" placeholder="Nilai Tinggi Trapesium">
+
+        <div class="btn-group">
+            <button class="btn btn-hitung" id="btnHitung">Hitung</button>
+            <button class="btn btn-reset" id="btnReset">Reset</button>
+        </div>
+
+        <div class="hasil" id="hasil">Hasilnya: 0</div>
+    </div>
+
+    <div class="section-title">Keliling Trapesium</div>
+    <div class="content">
+        <p>Rumus Keliling Trapesium yaitu: </p>
+        <b>K = S1 + S2 + S3 + S4</b>
+
+        <p style="text-align:left">
+        S1 = Sisi A<br>
+        S2 = Sisi B<br>
+        S3 = Sisi C<br>
+        S4 = Sisi D
+        </p>
+    </div>
+
+    <div class="section-title">Hitung Keliling Trapesium</div>
+    <div class="content">
+        <input type="number" id="ks1" placeholder="Nilai Sisi A Trapesium">
+        <input type="number" id="ks2" placeholder="Nilai Sisi B Trapesium">
+        <input type="number" id="ks3" placeholder="Nilai Sisi C Trapesium">
+        <input type="number" id="ks4" placeholder="Nilai Sisi D Trapesium">
+
+        <div class="btn-group">
+            <button class="btn btn-hitung" id="btnHitungK">Hitung</button>
+            <button class="btn btn-reset" id="btnResetK">Reset</button>
+        </div>
+
+        <div class="hasil" id="hasilK">Hasilnya: 0</div>
+    </div>
+
+</div>
+
+<script>
+// --- Logika Luas ---
+const s1 = document.getElementById("s1");
+const s2 = document.getElementById("s2");
+const t = document.getElementById("t");
+const btnHitung = document.getElementById("btnHitung");
+const btnReset = document.getElementById("btnReset");
+const hasil = document.getElementById("hasil");
+
+btnHitung.addEventListener("click", function() {
+    const a = parseFloat(s1.value);
+    const b = parseFloat(s2.value);
+    const tinggi = parseFloat(t.value);
+
+    if (isNaN(a) || isNaN(b) || isNaN(tinggi)) {
+        hasil.textContent = "⚠️ Isi semua data!";
+        return;
+    }
+    const luas = 0.5 * (a + b) * tinggi;
+    hasil.textContent = "Hasil: " + luas.toFixed(2);
+});
+
+btnReset.addEventListener("click", function() {
+    s1.value = ""; s2.value = ""; t.value = "";
+    hasil.textContent = "Hasil: -";
+});
+
+// --- Logika Keliling (Baru) ---
+const ks1 = document.getElementById("ks1");
+const ks2 = document.getElementById("ks2");
+const ks3 = document.getElementById("ks3");
+const ks4 = document.getElementById("ks4");
+const btnHitungK = document.getElementById("btnHitungK");
+const btnResetK = document.getElementById("btnResetK");
+const hasilK = document.getElementById("hasilK");
+
+btnHitungK.addEventListener("click", function() {
+    const a = parseFloat(ks1.value);
+    const b = parseFloat(ks2.value);
+    const c = parseFloat(ks3.value);
+    const d = parseFloat(ks4.value);
+
+    if (isNaN(a) || isNaN(b) || isNaN(c) || isNaN(d)) {
+        hasilK.textContent = "⚠️ Isi semua sisi!";
+        return;
+    }
+    const keliling = a + b + c + d;
+    hasilK.textContent = "Hasil: " + keliling.toFixed(2);
+});
+
+btnResetK.addEventListener("click", function() {
+    ks1.value = ""; ks2.value = ""; ks3.value = ""; ks4.value = "";
+    hasilK.textContent = "Hasil: -";
+});
+</script>
+
+</body>
+</html>
